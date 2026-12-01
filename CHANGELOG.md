@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - `DoguRegistry.pushDoguWithImage()` to push a dogu's image and its dogu.json from the Jenkins worker
+- `Git.updateSubmodules()` to fetch git submodules after `checkout scm`, via HTTPS with the git credentials
+- `Git.checkoutWithSubmodules()`: `checkout scm`, then `updateSubmodules()`
 
 ## [6.2.0](https://github.com/cloudogu/ces-build-lib/releases/tag/6.2.0) - 2026-11-20
 ### Changed
