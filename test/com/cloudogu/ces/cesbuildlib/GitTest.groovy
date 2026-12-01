@@ -262,7 +262,7 @@ class GitTest {
 
         new Git(scriptMock).updateSubmodules()
 
-        assert scriptMock.allActualArgs == ["git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive"]
+        assert scriptMock.allActualArgs == ["git -c protocol.allow=never -c protocol.https.allow=always submodule update --init --recursive"]
     }
 
     @Test
@@ -274,7 +274,7 @@ class GitTest {
         new Git(scriptMock).checkoutWithSubmodules()
 
         assert scriptMock.checkoutArgs == ['scm-of-the-job']
-        assert scriptMock.allActualArgs == ["git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive"]
+        assert scriptMock.allActualArgs == ["git -c protocol.allow=never -c protocol.https.allow=always submodule update --init --recursive"]
     }
 
     @Test
