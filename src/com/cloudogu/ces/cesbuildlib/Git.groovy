@@ -263,6 +263,28 @@ class Git implements Serializable {
     }
 
     /**
+     * Initializes and updates the submodules of the checked out repository, recursively.
+     * Jenkins' "checkout scm" skips submodules. Does nothing without a .gitmodules file.
+     *
+     * Submodule URLs have to be HTTPS or relative (e.g. ../other-repo.git), because the git credentials only work
+     * over HTTPS. Git refuses any other transport, nested submodules included ("transport 'ssh' not allowed").
+     */
+    void updateSubmodules() {
+        if (!script.fileExists('.gitmodules')) {
+            return
+        }
+        executeGitWithCredentials '-c protocol.allow=never -c protocol.https.allow=always submodule update --init --recursive'
+    }
+
+    /**
+     * Runs "checkout scm", then {@link #updateSubmodules()}.
+     */
+    void checkoutWithSubmodules() {
+        script.checkout script.scm
+        updateSubmodules()
+    }
+
+    /**
      * Switch branch of the local repository.
      * Note: In a multibranch pipeline Jenkins will only fetch the changed branch,
      * so you have to call {@link #fetch()} before checkout.

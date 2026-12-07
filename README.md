@@ -582,6 +582,9 @@ the author. This behaviour is implemented by GitHub for example when committing 
 * `git.setTag('tag', 'message', 'Author', 'Author@mail.server)`
 * `git.setTag('tag', 'message')` - uses default author/committer (see above).
 * `git.fetch()`
+* `git.updateSubmodules()` - initializes and updates submodules recursively, which `checkout scm` skips. Does nothing
+   without a `.gitmodules`. Submodule URLs have to be HTTPS or relative (`../other-repo.git`); git refuses SSH and other transports.
+* `git.checkoutWithSubmodules()` - `checkout scm`, then `git.updateSubmodules()`.
 * `git.pull()` - pulls, and in case of merge, uses default author/committer (see above).
 * `git.pull('refspec')` - pulls specific refspec (e.g. `origin master`), and in case of merge, uses the name and email 
    of the last committer as author and committer.
@@ -1175,6 +1178,10 @@ DoguRegistry registry = new DoguRegistry(this)
 // push dogu
 registry.pushDogu()
 
+// push a dogu built elsewhere (e.g. in a CES VM) whose image is in the local docker daemon:
+// image to its registry (from dogu.json's Image), then dogu.json
+registry.pushDoguWithImage('dir-with-dogu-json')
+
 // push k8s component
 registry.pushK8sYaml("pathToMyK8sYaml.yaml", "k8s-dogu-operator", "mynamespace", "0.9.0")
 ```
@@ -1689,4 +1696,4 @@ See [LICENSE](LICENSE) for details.
 
 
 ---
-MADE WITH :heart:&nbsp;FOR DEV ADDICTS. [Legal notice / Imprint](https://cloudogu.com/en/imprint/?mtm_campaign=ecosystem&mtm_kwd=imprint&mtm_source=github&mtm_medium=link)
+MADE WITH :heart:&nbsp;FOR DEV ADDICTS. [Legal notice / Imprint](https://cloudogu.com/rechtliches/impressum)

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.3.0](https://github.com/cloudogu/ces-build-lib/releases/tag/6.3.0) - 2026-12-07
+### Added
+- `DoguRegistry.pushDoguWithImage()` to push a dogu's image and its dogu.json from the Jenkins worker
+- `Git.updateSubmodules()` to fetch git submodules after `checkout scm`, via HTTPS with the git credentials
+- `Git.checkoutWithSubmodules()`: `checkout scm`, then `updateSubmodules()`
+
 ## [6.2.0](https://github.com/cloudogu/ces-build-lib/releases/tag/6.2.0) - 2026-11-20
 ### Changed
 - `shellCheck()` uses the pinned `koalaman/shellcheck-alpine:v0.11.0` instead of `stable` (same version today); the file-list variant takes an optional image tag
